@@ -26,10 +26,10 @@ LABEL maintainer="Blaž Baškovč <blaz.baskovc@gmail.com>" \
       description="Caddy with Cloudflare DNS plugin" \
       org.opencontainers.image.source="https://github.com/bbaskovc/docker-image-caddy-cloudflare"
 
-# Expose ports
-EXPOSE 80
-EXPOSE 443
-EXPOSE 2019
+# Optional: Expose ports (Caddy defaults)
+# EXPOSE 80
+# EXPOSE 443
+# EXPOSE 2019
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
@@ -38,5 +38,5 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
 # Optional: Copy your Caddyfile into the image (uncomment to use)
 # COPY Caddyfile /etc/caddy/Caddyfile
 
-# Default command
-CMD ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
+# Default command (inherited from base image)
+# CMD ["caddy", "run", "--config", "/etc/caddy/Caddyfile", "--adapter", "caddyfile"]
